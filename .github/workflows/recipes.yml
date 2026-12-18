@@ -17,7 +17,7 @@ jobs:
   validate:
     name: Recipes
     if: github.repository_owner == 'vllm-project'
-    uses: vllm-project/recipes/.github/workflows/validate-recipes.yml@main
+    uses: vllm-project/recipes/.github/workflows/validate-recipes.yml@e72adea2d53c00624415997b40d554e8ecdbe252 # main
     with:
       source: vllm-metal
       path: recipes
