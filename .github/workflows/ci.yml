@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [ main ]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   lint:
     runs-on: ${{ matrix.os }}
@@ -13,11 +17,11 @@ jobs:
       contents: read
     strategy:
       matrix:
-        os: [macos-15]
+        os: [macos-26]
     
     steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
     - name: Lint
       run: |
@@ -38,7 +42,7 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
     - name: Fingerprint native build toolchain
       id: native-toolchain
@@ -67,7 +71,7 @@ jobs:
 
     - name: Restore cached native build artifacts
       id: native-cache
-      uses: actions/cache/restore@v4
+      uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
       with:
         # Artifacts travel with their .sha256 stamps (digests of build
         # inputs, not checksums of the artifacts); the build recompiles
@@ -124,7 +128,7 @@ jobs:
       if: >-
         success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
         && steps.native-cache.outputs.cache-hit != 'true'
-      uses: actions/cache/save@v4
+      uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
       with:
         path: |
           vllm_metal/metal/*.metallib
